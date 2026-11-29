@@ -173,11 +173,17 @@ function Categories() {
                   <td>{category.id}</td>
                   <td>{category.name}</td>
                   <td>
-                    <button onClick={() => handleEditCategory(category)}>
+                    <button
+                      className="edit-btn"
+                      onClick={() => handleEditCategory(category)}
+                    >
                       Edit
                     </button>
 
-                    <button onClick={() => handleDeleteCategory(category.id)}>
+                    <button
+                      className="delete-btn"
+                      onClick={() => handleDeleteCategory(category.id)}
+                    >
                       Delete
                     </button>
                   </td>

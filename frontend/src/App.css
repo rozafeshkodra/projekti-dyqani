@@ -446,3 +446,41 @@ body {
 .delete-btn:hover {
   background-color: #fecaca;
 }
+
+.edit-btn,
+.delete-btn {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 3px;
+  transition: 0.2s;
+}
+
+.edit-btn {
+  background-color: #d1fae5;
+  color: #047857;
+}
+
+.edit-btn:hover {
+  background-color: #a7f3d0;
+}
+
+.delete-btn {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.delete-btn:hover {
+  background-color: #fecaca;
+}
+
+.dashboard-chart {
+  background-color: white;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}

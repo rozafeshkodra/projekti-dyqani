@@ -232,11 +232,15 @@ function StockBatches() {
                     {new Date(stockBatch.receivedAt).toLocaleDateString()}
                   </td>
                   <td>
-                    <button onClick={() => handleEditStockBatch(stockBatch)}>
+                    <button
+                      className="edit-btn"
+                      onClick={() => handleEditStockBatch(stockBatch)}
+                    >
                       Edit
                     </button>
 
                     <button
+                      className="delete-btn"
                       onClick={() => handleDeleteStockBatch(stockBatch.id)}
                     >
                       Delete

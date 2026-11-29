@@ -235,10 +235,17 @@ function Products() {
                   <td>{product.category?.name}</td>
                   <td>{product.supplier?.name}</td>
                   <td>
-                    <button onClick={() => handleEditProduct(product)}>
+                    <button
+                      className="edit-btn"
+                      onClick={() => handleEditProduct(product)}
+                    >
                       Edit
                     </button>
-                    <button onClick={() => handleDeleteProduct(product.id)}>
+
+                    <button
+                      className="delete-btn"
+                      onClick={() => handleDeleteProduct(product.id)}
+                    >
                       Delete
                     </button>
                   </td>

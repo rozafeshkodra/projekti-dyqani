@@ -920,7 +920,7 @@ app.get("/expiry-alerts", authenticateToken, async (req, res) => {
 app.put("/expiry-alerts/:id", authenticateToken, async (req, res) => {
   try {
     const { id } = req.params;
-    const { status } = req.body;
+    const { status, stockBatchId, message } = req.body;
 
     if (isNaN(Number(id)) || Number(id) <= 0) {
       return res.status(400).json({
@@ -928,9 +928,44 @@ app.put("/expiry-alerts/:id", authenticateToken, async (req, res) => {
       });
     }
 
-    if (!status || !["UNREAD", "READ"].includes(status)) {
+    const updateData = {};
+
+    if (status !== undefined) {
+      if (!["UNREAD", "READ"].includes(status)) {
+        return res.status(400).json({
+          message: "Valid alert status is required!",
+        });
+      }
+
+      updateData.status = status;
+    }
+
+    if (stockBatchId !== undefined) {
+      if (
+        !Number.isInteger(Number(stockBatchId)) ||
+        Number(stockBatchId) <= 0
+      ) {
+        return res.status(400).json({
+          message: "Valid stock batch ID is required!",
+        });
+      }
+
+      updateData.stockBatchId = Number(stockBatchId);
+    }
+
+    if (message !== undefined) {
+      if (!message.trim()) {
+        return res.status(400).json({
+          message: "Alert message is required!",
+        });
+      }
+
+      updateData.message = message;
+    }
+
+    if (Object.keys(updateData).length === 0) {
       return res.status(400).json({
-        message: "Valid alert status is required!",
+        message: "At least one field is required!",
       });
     }
 
@@ -938,9 +973,7 @@ app.put("/expiry-alerts/:id", authenticateToken, async (req, res) => {
       where: {
         id: Number(id),
       },
-      data: {
-        status: status,
-      },
+      data: updateData,
     });
 
     res.json(alert);

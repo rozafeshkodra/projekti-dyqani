@@ -206,11 +206,17 @@ function Suppliers() {
                   <td>{supplier.email || "-"}</td>
                   <td>{supplier.phone || "-"}</td>
                   <td>
-                    <button onClick={() => handleEditSupplier(supplier)}>
+                    <button
+                      className="edit-btn"
+                      onClick={() => handleEditSupplier(supplier)}
+                    >
                       Edit
                     </button>
 
-                    <button onClick={() => handleDeleteSupplier(supplier.id)}>
+                    <button
+                      className="delete-btn"
+                      onClick={() => handleDeleteSupplier(supplier.id)}
+                    >
                       Delete
                     </button>
                   </td>

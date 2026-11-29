@@ -247,7 +247,12 @@ function ExpiryManagement() {
                         : "Mark as Unread"}
                     </button>
 
-                    <button onClick={() => handleEditAlert(alert)}>Edit</button>
+                    <button
+                      className="edit-btn"
+                      onClick={() => handleEditAlert(alert)}
+                    >
+                      Edit
+                    </button>
 
                     <button
                       className="delete-btn"
