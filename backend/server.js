@@ -13,13 +13,87 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
 const cors = require("cors");
+const amqp = require("amqplib");
 
 const { PrismaClient } = require("@prisma/client");
 const { JsonWebTokenError } = require("jsonwebtoken");
+const { randomUUID } = require("crypto");
+const { create } = require("domain");
 
 const prisma = new PrismaClient();
 
 const app = express();
+
+let rabbitChannel = null;
+
+const RABBITMQ_URL = "amqp://localhost:5672";
+const EXPIRY_ALERT_QUEUE = "expiry_alerts";
+
+async function connectRabbitMQ() {
+  try {
+    const connection = await amqp.connect(RABBITMQ_URL);
+    rabbitChannel = await connection.createChannel();
+
+    await rabbitChannel.assertQueue(EXPIRY_ALERT_QUEUE, {
+      durable: true,
+    });
+
+    console.log("Connected to RabbitMQ successfully!");
+  } catch (error) {
+    console.log("RabbitMQ connection error:", error);
+  }
+}
+
+function sendExpiryAlertToQueue(alert) {
+  if (!rabbitChannel) {
+    console.log("RabbitMQ is not connected. Alert was not sent.");
+    return;
+  }
+
+  const message = {
+    eventId: randomUUID(),
+    eventType: "EXPIRY_ALERT_CREATED",
+    alertId: alert.id,
+    stockBatchId: alert.stockBatchId,
+    message: alert.message,
+    createdAt: new Date().toISOString(),
+  };
+
+  rabbitChannel.sendToQueue(
+    EXPIRY_ALERT_QUEUE,
+    Buffer.from(JSON.stringify(message)),
+    {
+      persistent: true,
+    },
+  );
+
+  console.log("Expiry alert sent to RabbitMQ!");
+}
+
+async function consumeExpiryAlerts() {
+  if (!rabbitChannel) {
+    console.log("RabbitMQ channel is not available.");
+    return;
+  }
+
+  await rabbitChannel.consume(EXPIRY_ALERT_QUEUE, (msg) => {
+    if (msg !== null) {
+      try {
+        const alertEvent = JSON.parse(msg.content.toString());
+
+        console.log("RabbitMQ event received:");
+        console.log(alertEvent);
+
+        rabbitChannel.ack(msg);
+      } catch (error) {
+        console.log("Error processing RabbitMQ message:", error);
+        rabbitChannel.nack(msg, false, false);
+      }
+    }
+  });
+
+  console.log("RabbitMQ consumer started successfully!");
+}
 
 app.use(
   cors({
@@ -1061,6 +1135,7 @@ async function checkExpiryDates() {
       });
 
       alerts.push(alert);
+      sendExpiryAlertToQueue(alert);
     }
   }
 
@@ -1122,6 +1197,10 @@ app.use((error, req, res, next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log("Server is working on port " + PORT);
+connectRabbitMQ().then(async () => {
+  await consumeExpiryAlerts();
+
+  app.listen(PORT, () => {
+    console.log("Server is working on port " + PORT);
+  });
 });
