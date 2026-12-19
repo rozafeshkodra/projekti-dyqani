@@ -26,7 +26,7 @@ const app = express();
 
 let rabbitChannel = null;
 
-const RABBITMQ_URL = "amqp://localhost:5672";
+const RABBITMQ_URL = process.env.RABBITMQ_URL || "amqp://localhost:5672";
 const EXPIRY_ALERT_QUEUE = "expiry_alerts";
 
 async function connectRabbitMQ() {
