@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "name": "Administrator",
+    "email": "rozafe.shkodra@gmail.com",
+    "password": "$2b$10$NMy7QGmzy4tzmkEy3W8JNu7jvAO3YjRmO7Uiyzcj9eomHijqZ0RSq",
+    "role": "ADMIN",
+    "createdAt": "2026-11-16T16:39:10.996Z"
+  },
+  {
+    "id": 2,
+    "name": "Employee",
+    "email": "adriatik.shkodra@test.com",
+    "password": "$2b$10$dXDZhNfuUavCGIMQYi5IbudewnJj6jik4AXb5HywlO.5Au4MR0eRu",
+    "role": "EMPLOYEE",
+    "createdAt": "2026-11-16T16:48:49.524Z"
+  }
+]

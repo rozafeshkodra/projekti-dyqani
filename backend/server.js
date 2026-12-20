@@ -97,7 +97,8 @@ async function consumeExpiryAlerts() {
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: ["http://localhost:5173", "http://localhost:5174"],
+    credentials: true,
   }),
 );
 
@@ -624,10 +625,21 @@ app.post(
 app.get("/products", authenticateToken, async (req, res) => {
   try {
     const products = await prisma.product.findMany({
-      include: {
-        category: true,
-        supplier: true,
-        stockBatches: true,
+      select: {
+        id: true,
+        name: true,
+        categoryId: true,
+        supplierId: true,
+        category: {
+          select: {
+            name: true,
+          },
+        },
+        supplier: {
+          select: {
+            name: true,
+          },
+        },
       },
     });
 
@@ -957,6 +969,8 @@ app.post(
           message: message.trim(),
         },
       });
+
+      sendExpiryAlertToQueue(alert);
 
       res.status(201).json(alert);
     } catch (error) {
