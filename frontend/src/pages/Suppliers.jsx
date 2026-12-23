@@ -17,10 +17,6 @@ function Suppliers() {
 
   const [editId, setEditId] = useState(null);
 
-  useEffect(() => {
-    fetchSuppliers();
-  }, []);
-
   const fetchSuppliers = async () => {
     try {
       const response = await API.get("/suppliers");
@@ -34,6 +30,14 @@ function Suppliers() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const loadSuppliers = async () => {
+      await fetchSuppliers();
+    };
+
+    loadSuppliers();
+  }, []);
 
   const handleAddSupplier = async (e) => {
     e.preventDefault();

@@ -15,10 +15,6 @@ function Categories() {
 
   const [editId, setEditId] = useState(null);
 
-  useEffect(() => {
-    fetchCategories();
-  }, []);
-
   const fetchCategories = async () => {
     try {
       const response = await API.get("/categories");
@@ -32,6 +28,13 @@ function Categories() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const loadCategories = async () => {
+      await fetchCategories();
+    };
+    loadCategories();
+  }, []);
 
   const handleAddCategory = async (e) => {
     e.preventDefault();

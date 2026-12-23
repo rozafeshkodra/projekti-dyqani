@@ -16,11 +16,6 @@ function ExpiryManagement() {
   const [message, setMessage] = useState("");
   const [editId, setEditId] = useState(null);
 
-  useEffect(() => {
-    fetchAlerts();
-    fetchStockBatches();
-  }, []);
-
   const fetchAlerts = async () => {
     try {
       const response = await API.get("/expiry-alerts");
@@ -40,10 +35,18 @@ function ExpiryManagement() {
       const response = await API.get("/stock-batches");
 
       setStockBatches(response.data);
-    } catch (error) {
+    } catch {
       console.log("Error while fetching stock batches!");
     }
   };
+
+  useEffect(() => {
+    const loadData = async () => {
+      await fetchAlerts();
+      await fetchStockBatches();
+    };
+    loadData();
+  }, []);
 
   const handleUpdateStatus = async (id, status) => {
     try {

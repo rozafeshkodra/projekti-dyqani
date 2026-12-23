@@ -18,11 +18,6 @@ function StockBatches() {
 
   const [editId, setEditId] = useState(null);
 
-  useEffect(() => {
-    fetchStockBatches();
-    fetchProducts();
-  }, []);
-
   const fetchStockBatches = async () => {
     try {
       const response = await API.get("/stock-batches");
@@ -42,10 +37,18 @@ function StockBatches() {
       const response = await API.get("/products");
 
       setProducts(response.data);
-    } catch (error) {
+    } catch {
       console.log("Error while fetching products!");
     }
   };
+
+  useEffect(() => {
+    const loadData = async () => {
+      await Promise.all([fetchStockBatches(), fetchProducts()]);
+    };
+
+    loadData();
+  }, []);
 
   const handleAddStockBatch = async (e) => {
     e.preventDefault();

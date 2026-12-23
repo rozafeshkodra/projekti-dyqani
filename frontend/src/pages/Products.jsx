@@ -19,11 +19,6 @@ function Products() {
 
   const [editId, setEditId] = useState(null);
 
-  useEffect(() => {
-    fetchProducts();
-    fetchFormData();
-  }, []);
-
   const fetchProducts = async () => {
     try {
       const response = await API.get("/products");
@@ -45,10 +40,17 @@ function Products() {
 
       setCategories(categoriesResponse.data);
       setSupplier(suppliersResponse.data);
-    } catch (error) {
+    } catch {
       console.log("Error while fetching categories and suppliers!");
     }
   };
+
+  useEffect(() => {
+    const loadData = async () => {
+      await Promise.all([fetchProducts(), fetchFormData()]);
+    };
+    loadData();
+  }, []);
 
   const handleAddProduct = async (e) => {
     e.preventDefault();

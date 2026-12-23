@@ -54,7 +54,7 @@ function Dashboard() {
         stockBatches: stockBatches.data.length,
         expiryAlerts: expiryAlerts.data.length,
       });
-    } catch (error) {
+    } catch {
       console.log("Error while fetching dashboard statistics!");
     }
   };
@@ -106,13 +106,13 @@ function Dashboard() {
     if (!token || !user) {
       navigate("/");
     } else {
-      fetchStats();
+      const loadStats = async () => {
+        await fetchStats();
+      };
+
+      loadStats();
     }
   }, [token, user, navigate]);
-
-  if (!token || !user) {
-    return null;
-  }
 
   const handleLogout = () => {
     localStorage.removeItem("token");
